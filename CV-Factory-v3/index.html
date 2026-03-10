@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV-Factory-v3</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <h1>CV-Factory-v3</h1>
+    <p class="subtitle">Assistant de création de CV en 4 étapes.</p>
+
+    <section class="card">
+      <div class="steps">
+        <button data-step="1" class="step-btn active">1. Infos</button>
+        <button data-step="2" class="step-btn">2. Expériences</button>
+        <button data-step="3" class="step-btn">3. Aperçu</button>
+        <button data-step="4" class="step-btn">4. Export PDF</button>
+      </div>
+
+      <form id="cvForm">
+        <div class="step active" data-step="1">
+          <label>Nom complet <input name="fullName" required placeholder="Ex: Amina Benali" /></label>
+          <label>Titre <input name="title" required placeholder="Ex: Développeuse Full Stack" /></label>
+          <label>Email <input name="email" type="email" required placeholder="exemple@email.com" /></label>
+          <label>Téléphone <input name="phone" required placeholder="+33 6 12 34 56 78" /></label>
+          <label>Résumé <textarea name="summary" rows="4" placeholder="Présentez votre profil"></textarea></label>
+        </div>
+
+        <div class="step" data-step="2">
+          <label>Expérience 1 <textarea name="exp1" rows="4" placeholder="Entreprise - Poste - Résultats"></textarea></label>
+          <label>Expérience 2 <textarea name="exp2" rows="4" placeholder="Entreprise - Poste - Résultats"></textarea></label>
+          <label>Compétences (séparées par virgules) <input name="skills" placeholder="JavaScript, React, Node.js" /></label>
+        </div>
+
+        <div class="step" data-step="3">
+          <div id="cvPreview" class="cv-preview"></div>
+        </div>
+
+        <div class="step" data-step="4">
+          <p>Le bug du PDF blanc est évité en rendant le CV dans un conteneur visible, avec fond explicite, puis en l'exportant en image A4 haute résolution.</p>
+          <button type="button" id="exportPdfBtn">Exporter en PDF</button>
+          <p id="exportStatus" class="status"></p>
+        </div>
+      </form>
+
+      <div class="actions">
+        <button type="button" id="prevBtn">Précédent</button>
+        <button type="button" id="nextBtn">Suivant</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
