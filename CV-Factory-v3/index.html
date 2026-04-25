@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV-Factory-v3</title>
+  <title>Assembleur Manuel Opératoire</title>
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -11,39 +11,44 @@
 </head>
 <body>
   <main class="app">
-    <h1>CV-Factory-v3</h1>
-    <p class="subtitle">Assistant de création de CV en 4 étapes.</p>
+    <h1>Assembleur de manuel opératoire</h1>
+    <p class="subtitle">Générez et assemblez les chapitres de votre projet de laboratoire numérique en 4 étapes.</p>
 
     <section class="card">
       <div class="steps">
-        <button data-step="1" class="step-btn active">1. Infos</button>
-        <button data-step="2" class="step-btn">2. Expériences</button>
+        <button data-step="1" class="step-btn active">1. Métadonnées</button>
+        <button data-step="2" class="step-btn">2. Chapitres</button>
         <button data-step="3" class="step-btn">3. Aperçu</button>
-        <button data-step="4" class="step-btn">4. Export PDF</button>
+        <button data-step="4" class="step-btn">4. Export</button>
       </div>
 
-      <form id="cvForm">
+      <form id="manualForm">
         <div class="step active" data-step="1">
-          <label>Nom complet <input name="fullName" required placeholder="Ex: Amina Benali" /></label>
-          <label>Titre <input name="title" required placeholder="Ex: Développeuse Full Stack" /></label>
-          <label>Email <input name="email" type="email" required placeholder="exemple@email.com" /></label>
-          <label>Téléphone <input name="phone" required placeholder="+33 6 12 34 56 78" /></label>
-          <label>Résumé <textarea name="summary" rows="4" placeholder="Présentez votre profil"></textarea></label>
+          <label>Nom du projet <input name="projectName" required placeholder="Ex: LaboNum 360" /></label>
+          <label>Nom du laboratoire <input name="labName" required placeholder="Ex: Laboratoire d'Innovation Numérique" /></label>
+          <label>Responsable <input name="owner" placeholder="Ex: Dr. Salma Idrissi" /></label>
+          <label>Version <input name="version" placeholder="Ex: v1.0 - Avril 2026" /></label>
+          <label>Objet du manuel <textarea name="purpose" rows="4" placeholder="Décrivez le contexte et l'objectif global du manuel"></textarea></label>
         </div>
 
         <div class="step" data-step="2">
-          <label>Expérience 1 <textarea name="exp1" rows="4" placeholder="Entreprise - Poste - Résultats"></textarea></label>
-          <label>Expérience 2 <textarea name="exp2" rows="4" placeholder="Entreprise - Poste - Résultats"></textarea></label>
-          <label>Compétences (séparées par virgules) <input name="skills" placeholder="JavaScript, React, Node.js" /></label>
+          <label>Chapitre 1 — Contexte et périmètre <textarea name="chapterScope" rows="4" placeholder="Contexte, périmètre, parties prenantes"></textarea></label>
+          <label>Chapitre 2 — Gouvernance et rôles <textarea name="chapterRoles" rows="4" placeholder="RACI, équipes, responsabilités"></textarea></label>
+          <label>Chapitre 3 — Procédures opératoires <textarea name="chapterProcedures" rows="5" placeholder="Procédures détaillées, séquences, contrôles"></textarea></label>
+          <label>Chapitre 4 — Qualité, sécurité et conformité <textarea name="chapterCompliance" rows="5" placeholder="Normes, sécurité, gestion des risques, conformité"></textarea></label>
+          <label>Chapitre 5 — Annexes (optionnel) <textarea name="chapterAnnexes" rows="4" placeholder="Glossaire, modèles, références"></textarea></label>
         </div>
 
         <div class="step" data-step="3">
-          <div id="cvPreview" class="cv-preview"></div>
+          <div id="manualPreview" class="cv-preview"></div>
         </div>
 
         <div class="step" data-step="4">
-          <p>Le bug du PDF blanc est évité en rendant le CV dans un conteneur visible, avec fond explicite, puis en l'exportant en image A4 haute résolution.</p>
-          <button type="button" id="exportPdfBtn">Exporter en PDF</button>
+          <p>Exportez votre manuel assemblé en PDF ou en Markdown pour l'intégrer à votre documentation projet.</p>
+          <div class="actions export-actions">
+            <button type="button" id="exportPdfBtn">Exporter en PDF</button>
+            <button type="button" id="exportMdBtn">Exporter en Markdown</button>
+          </div>
           <p id="exportStatus" class="status"></p>
         </div>
       </form>
